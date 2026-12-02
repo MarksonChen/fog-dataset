@@ -1,0 +1,195 @@
+{
+ "n_sessions": 24,
+ "per_patient": {
+  "CF01": 9,
+  "CF02": 6,
+  "CF04": 9
+ },
+ "synthetic_targets": {
+  "continuous": {
+   "random 10-fold": {
+    "rate": 0.913,
+    "ci": [
+     0.8939,
+     0.9289
+    ],
+    "n": 1000
+   },
+   "10 blocks": {
+    "rate": 0.57,
+    "ci": [
+     0.5391,
+     0.6004
+    ],
+    "n": 1000
+   },
+   "leave one recording out": {
+    "rate": 0.244,
+    "ci": [
+     0.2184,
+     0.2716
+    ],
+    "n": 1000
+   },
+   "session permutation": {
+    "rate": 0.018,
+    "ci": [
+     0.0114,
+     0.0283
+    ],
+    "n": 1000
+   }
+  },
+  "block": {
+   "random 10-fold": {
+    "rate": 0.911,
+    "ci": [
+     0.8917,
+     0.9271
+    ],
+    "n": 1000
+   },
+   "10 blocks": {
+    "rate": 0.533,
+    "ci": [
+     0.502,
+     0.5637
+    ],
+    "n": 1000
+   },
+   "leave one recording out": {
+    "rate": 0.526,
+    "ci": [
+     0.495,
+     0.5568
+    ],
+    "n": 1000
+   },
+   "session permutation": {
+    "rate": 0.017,
+    "ci": [
+     0.0106,
+     0.0271
+    ],
+    "n": 1000
+   }
+  },
+  "random walk": {
+   "random 10-fold": {
+    "rate": 0.913,
+    "ci": [
+     0.8939,
+     0.9289
+    ],
+    "n": 1000
+   },
+   "10 blocks": {
+    "rate": 0.515,
+    "ci": [
+     0.484,
+     0.5459
+    ],
+    "n": 1000
+   },
+   "leave one recording out": {
+    "rate": 0.261,
+    "ci": [
+     0.2347,
+     0.2891
+    ],
+    "n": 1000
+   },
+   "session permutation": {
+    "rate": 0.031,
+    "ci": [
+     0.0219,
+     0.0437
+    ],
+    "n": 1000
+   }
+  },
+  "white": {
+   "random 10-fold": {
+    "rate": 0.036,
+    "ci": [
+     0.0261,
+     0.0494
+    ],
+    "n": 1000
+   },
+   "10 blocks": {
+    "rate": 0.037,
+    "ci": [
+     0.027,
+     0.0506
+    ],
+    "n": 1000
+   },
+   "leave one recording out": {
+    "rate": 0.274,
+    "ci": [
+     0.2473,
+     0.3025
+    ],
+    "n": 1000
+   },
+   "session permutation": {
+    "rate": 0.036,
+    "ci": [
+     0.0261,
+     0.0494
+    ],
+    "n": 1000
+   }
+  }
+ },
+ "real_labels": {
+  "n_recordings": 23,
+  "per_patient": {
+   "CF01": 8,
+   "CF02": 6,
+   "CF04": 9
+  },
+  "splits": {
+   "random 10-fold": {
+    "success": {
+     "rate": 0.913,
+     "ci": [
+      0.732,
+      0.9758
+     ],
+     "n": 23
+    },
+    "median_auroc": 0.829696394686907
+   },
+   "10 blocks": {
+    "success": {
+     "rate": 0.7391,
+     "ci": [
+      0.5353,
+      0.8745
+     ],
+     "n": 23
+    },
+    "median_auroc": 0.7215370018975332
+   },
+   "leave one recording out": {
+    "success": {
+     "rate": 0.7826,
+     "ci": [
+      0.581,
+      0.9034
+     ],
+     "n": 23
+    },
+    "median_auroc": 0.7518259518259518
+   }
+  },
+  "session_permutation_p": {
+   "pooled": 0.1536926147704591,
+   "CF01": 0.8862275449101796,
+   "CF02": 0.059880239520958084,
+   "CF04": 0.05788423153692615
+  }
+ }
+}

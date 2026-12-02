@@ -1,0 +1,13 @@
+[project]
+name = "fog-dataset"
+version = "0.1.0"
+description = "Minimal readers for the FOG clinical neural dataset, and two experiments"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn", "matplotlib", "mne", "openpyxl", "huggingface_hub"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fog"]
