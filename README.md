@@ -74,7 +74,34 @@ timing, so FOG decoders here need this baseline and a session-level null.
 **Limits.** Three patients, one feature set; leave-one-recording-out is not a 5% test (white noise 0.27); the session
 permutation has little power for weak slow relations.
 
-## Experiment 2: what neural activity adds about an imminent freeze beyond time and body
+## Experiment 2: elapsed time alone ranks FOG windows within a recording
+
+**Question:** how much of FOG "decoding" can a clock do, with no brain signal and nothing fitted?
+
+**Method.** The windows of the lab's saved leave-one-recording-out predictions (100 ms steps; the lab's FOG label
+includes its pre-FOG windows). In each recording with both labels, the time since the start of the lab's analysed
+segment is the score: AUC per recording, median per patient, sign test against 0.5. Also the share of windows labelled
+FOG in each tenth of a recording.
+
+**Run.** `python experiments/exp2_time_alone.py` (a few seconds; reads three small CSV files).
+
+![Experiment 2](figures/exp2_time_alone.png)
+
+**Key numbers** (`results/exp2_time_alone.json`):
+
+| patient | recordings | median AUC of time | recordings above 0.5 | sign test p | FOG share of first / last tenth |
+|---|---|---|---|---|---|
+| CF01 | 14 | 0.67 | 13 | 0.002 | 0.21 / 0.47 |
+| CF02 | 13 | 0.67 | 11 | 0.02 | 0.03 / 0.44 |
+| CF04 | 23 | 0.78 | 22 | < 0.0001 | 0.00 / 0.29 |
+
+**What it means.** Freezes are rare at the start of a recording and common later, so the clock alone ranks FOG windows
+above non-FOG windows in almost every recording (median AUC 0.67-0.78). A FOG decoder on these data has to beat this
+clock, not 0.5; Experiment 3 therefore puts time in its baseline.
+
+**Limits.** One rater's labels, precise to about 1 s; only the recordings and segments the lab scored.
+
+## Experiment 3: what neural activity adds about an imminent freeze beyond time and body
 
 **Question:** once time and the body are known, does ECoG/STN activity say more about a freeze about to start?
 
@@ -83,11 +110,11 @@ within 3 s. Baseline: time, leg EMG and marker kinematics over the last 0.5 s an
 plus six-band ECoG/STN power over the same spans. Logistic regression, leave one recording out within patient; AUROC
 gain against 100 circular shifts (>= 10 s) of the neural features. Secondary target: a heel strike in the next 0.2 s.
 
-**Run.** `python experiments/exp2_neural_surplus.py` (about 2 min on 6 cores with cached features; reads the `.ns2` and D-Flow files).
+**Run.** `python experiments/exp3_neural_surplus.py` (about 2 min on 6 cores with cached features; reads the `.ns2` and D-Flow files).
 
-![Experiment 2](figures/exp2_neural_surplus.png)
+![Experiment 3](figures/exp3_neural_surplus.png)
 
-**Key numbers** (`results/exp2_neural_surplus.json`):
+**Key numbers** (`results/exp3_neural_surplus.json`):
 
 | patient | positive bins | baseline AUROC | neural gain | p | gain of a planted 0.5 SD signal |
 |---|---|---|---|---|---|

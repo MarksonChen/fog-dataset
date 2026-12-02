@@ -1,9 +1,9 @@
-"""Experiment 2: what neural activity adds about an imminent freeze beyond time and body.
+"""Experiment 3: what neural activity adds about an imminent freeze beyond time and body.
 
 In 100 ms bins of clock-linked treadmill walks: is a FOG onset 0.5-1 s ahead? A baseline of history (time, EMG,
 marker kinematics, time since heel strikes) against the same plus ECoG/STN band power; logistic regression, leave one
 recording out within patient; gain in AUROC against circular shifts of the neural features. Secondary: next heel strike.
-usage: python experiments/exp2_neural_surplus.py [--shifts 100] [--workers 6]
+usage: python experiments/exp3_neural_surplus.py [--shifts 100] [--workers 6]
 """
 import argparse
 import json
@@ -163,7 +163,7 @@ def main():
     res = {"targets": TARGETS, "n_recordings_with_walks": {P: sum(r["stem"][:4] == P for r in recs) for P in pats},
            "patients": {P: {t: o for P_, t, o in out if P_ == P} for P in pats}}
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp2_neural_surplus.json", "w"), indent=1, default=float)
+    json.dump(res, open("results/exp3_neural_surplus.json", "w"), indent=1, default=float)
     figure(res)
     print(json.dumps(res, indent=1, default=float))
 
@@ -191,7 +191,7 @@ def figure(res):
         ax.set_title(TARGETS[t])
     axs[0].legend(fontsize=8, loc="upper left")
     fig.tight_layout()
-    fig.savefig("figures/exp2_neural_surplus.png", dpi=150)
+    fig.savefig("figures/exp3_neural_surplus.png", dpi=150)
 
 
 if __name__ == "__main__":
