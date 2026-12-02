@@ -3,7 +3,7 @@
 Four people with Parkinson's disease and freezing of gait (FOG), coded CF01, CF02, CF04, CF05, each with two ECoG
 strips (2 x 16 contacts, 3 mm pitch), two STN DBS leads (8 contacts each) and leg EMG, recorded on one Ripple system at
 7.5 kHz over 4-7 hospital days (treadmill, overground and seated tasks, some with cortical stimulation). D-Flow treadmill and motion capture are linked to the Ripple clock by
-frame pulses or a gate. You can also access stimulation logs, BCI sessions, recording sheets, impedance tests, and lab analysis products.
+frame pulses or a gate. You can also access stimulation logs, BCI sessions, recording sheets, impedance tests, and lab analysis products. CF05 is held out in my experiments.
 
 ## Data Access Interfaces
 
